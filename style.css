@@ -1,0 +1,21 @@
+body {
+    font-family: Arial;
+}
+
+#videoContainer {
+    position: relative;
+    display: inline-block;
+}
+
+video {
+    width: 600px;
+    display: block;
+}
+
+
+#overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none; /* 👈 clave */
+}

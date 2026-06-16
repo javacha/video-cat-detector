@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Video Motion Detector</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Detector de Movimiento en Video</h2>
+
+<input type="file" id="videoInput" accept="video/*">
+
+<br><br>
+
+<div id="videoContainer">
+
+    <video id="video" controls></video>
+
+    <canvas id="overlay"></canvas>
+
+</div>
+
+<br>
+
+<label>Umbral:</label>
+<input type="range" id="threshold" min="0.005" max="1" value="0.01" step="0.005">
+<span id="thresholdValue">0.010</span>
+
+<br><br>
+
+<button id="roiBtn">Definir ROI</button>
+<button id="analyzeBtn">Analizar video</button>
+<button id="exportBtn">Exportar CSV</button>
+
+
+
+<h3>
+    Eventos
+    <span id="eventIndicator" style="display:none; color: green; margin-left: 10px;">
+      ✔
+    </span>
+</h3>
+
+
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Tiempo (s)</th>
+            <th>Movimiento</th>
+        </tr>
+    </thead>
+    <tbody id="eventsTable"></tbody>
+</table>
+
+<br>
+
+<button id="exportBtn">Exportar CSV</button>
+
+<canvas id="hiddenCanvas" style="display:none;"></canvas>
+
+<script src="app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./service-worker.js");
+}
+</script>
+
+</body>
+</html>
